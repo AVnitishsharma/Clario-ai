@@ -32,3 +32,17 @@ export const registerValidation = [
     
   validate
 ];
+
+export const loginValidation = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .isEmail()
+    .withMessage("Email is invalid"),
+  body("password")
+    .trim()
+    .notEmpty()
+    .withMessage("Password is required"),
+  validate
+];
